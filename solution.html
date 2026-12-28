@@ -20,11 +20,9 @@
     </script>
 
     <!-- Stylesheet -->
-    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="style.css?v=1.0.11">
 
     <!-- Supabase -->
-    <script defer src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.118.0/dist/umd/supabase.js"></script>
-
     <!-- KaTeX -->
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
 
@@ -33,16 +31,16 @@
     <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"></script>
 
     <!-- BBCode -->
-    <script defer src="bbcode.js"></script>
+    <script type="application/x-neon-script" data-neon-src="bbcode.js"></script>
 
     <!-- Core JavaScript -->
-    <script defer src="supabase-client.js"></script>
-    <script defer src="layout.js"></script>
-    <script defer src="auth-ui.js"></script>
-    <script defer src="script.js"></script>
+    
+    <script type="application/x-neon-script" data-neon-src="layout.js"></script>
+    <script type="application/x-neon-script" data-neon-src="auth-ui.js"></script>
+    <script type="application/x-neon-script" data-neon-src="script.js"></script>
 
     <!-- Page JavaScript -->
-    <script defer src="solution.js"></script>
+    <script type="application/x-neon-script" data-neon-src="solution.js"></script>
 </head>
 <body>
 
@@ -53,7 +51,7 @@
 
         <!-- Main Content -->
         <main class="wide">
-            <p><a id="backToProblem">&larr; Back to problem</a></p>
+            <p><a id="backToProblem" hidden>&larr; Back to problem</a></p>
 
             <p id="solutionStatus"></p>
 
@@ -65,7 +63,6 @@
                     <div id="problemBox"></div>
 
                     <!-- Single solution -->
-                    <h2>Solution</h2>
                     <div id="solutionContent"></div>
 
                 </div>
@@ -96,5 +93,6 @@
 
     </div>
 
+    <script type="module" src="neon-bootstrap.js?v=1.0.11"></script>
 </body>
 </html>

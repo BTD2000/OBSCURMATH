@@ -20,11 +20,9 @@
     </script>
 
     <!-- Stylesheet -->
-    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="style.css?v=1.0.11">
 
     <!-- Supabase -->
-    <script defer src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.118.0/dist/umd/supabase.js"></script>
-
     <!-- KaTeX -->
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
 
@@ -33,16 +31,16 @@
     <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"></script>
 
     <!-- BBCode -->
-    <script defer src="bbcode.js"></script>
+    <script type="application/x-neon-script" data-neon-src="bbcode.js"></script>
 
     <!-- Core JavaScript -->
-    <script defer src="supabase-client.js"></script>
-    <script defer src="layout.js"></script>
-    <script defer src="auth-ui.js"></script>
-    <script defer src="script.js"></script>
+    
+    <script type="application/x-neon-script" data-neon-src="layout.js"></script>
+    <script type="application/x-neon-script" data-neon-src="auth-ui.js"></script>
+    <script type="application/x-neon-script" data-neon-src="script.js"></script>
 
     <!-- Page JavaScript -->
-    <script defer src="auth.js"></script>
+    <script type="application/x-neon-script" data-neon-src="auth.js"></script>
 </head>
 <body data-mode="signup">
     <div class="layout">
@@ -75,6 +73,13 @@
               <button type="submit" class="btn btn-primary">Create account</button>
             </form>
 
+            <div id="verificationSection" hidden>
+              <label>Email verification code
+                <input type="text" id="verificationCode" inputmode="numeric" autocomplete="one-time-code" maxlength="8">
+              </label>
+              <button type="button" id="verifyEmailButton" class="btn btn-primary">Verify email</button>
+            </div>
+
             <p id="message" class="auth-message" role="status"></p>
             <p class="auth-switch">Already have an account? <a href="login.html">Log in</a></p>
           </div>
@@ -85,5 +90,6 @@
 
     </div>
 
+    <script type="module" src="neon-bootstrap.js?v=1.0.11"></script>
 </body>
 </html>

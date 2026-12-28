@@ -107,7 +107,7 @@ function renderProblem(problem) {
     const card = document.createElement("div");
     card.className = "card";
 
-    const title = document.createElement("h3");
+    const title = document.createElement("h1");
     title.textContent = problem.title;
 
     const statement = document.createElement("p");
@@ -127,7 +127,7 @@ function renderSolution(solution) {
     const card = document.createElement("div");
     card.className = "card";
 
-    const heading = document.createElement("h3");
+    const heading = document.createElement("h2");
     heading.textContent = "Solution";
 
     const author = document.createElement("p");
@@ -193,7 +193,7 @@ function renderInfo(problem, solution) {
 }
 
 // =====================================================
-// 10. Load solution from Supabase
+// 10. Load solution from Neon Data API
 // =====================================================
 
 async function loadSolution() {
@@ -226,10 +226,18 @@ async function loadSolution() {
         .eq("id", solutionId)
         .single();
 
-    // Handle errors
+    // Distinguish a missing solution from an actual backend/query failure.
     if (error) {
-        solutionStatus.textContent = "Could not load solution.";
+        solutionStatus.textContent =
+            error.code === "PGRST116"
+                ? "Solution not found."
+                : "Could not load solution.";
         console.error(error);
+        return;
+    }
+
+    if (!data) {
+        solutionStatus.textContent = "Solution not found.";
         return;
     }
 
@@ -238,6 +246,9 @@ async function loadSolution() {
         solutionStatus.textContent = "Associated problem not found.";
         return;
     }
+
+    // Set the browser tab title using the associated problem.
+    document.title = `Solution: ${data.problems.title} - MathWorld`;
 
     // Display problem
     renderProblem(data.problems);
@@ -251,6 +262,7 @@ async function loadSolution() {
     // Set back link
     backToProblem.href =
         `problem.html?problem=${data.problem_id}`;
+    backToProblem.hidden = false;
 
     // Render mathematical expressions
     if (typeof renderMathInElement === "function") {
