@@ -7,6 +7,9 @@ const mode = document.body.dataset.mode;
 const authForm = document.getElementById("authForm");
 const message = document.getElementById("message");
 const forgotPasswordButton = document.getElementById("forgotPasswordButton");
+const googleSignInButton = document.getElementById("googleSignInButton");
+const googleProfileSetup = document.getElementById("googleProfileSetup");
+const googleProfileForm = document.getElementById("googleProfileForm");
 const verificationSection = document.getElementById("verificationSection");
 const verificationCode = document.getElementById("verificationCode");
 const verifyEmailButton = document.getElementById("verifyEmailButton");
@@ -39,6 +42,66 @@ if (new URLSearchParams(window.location.search).get("reset") === "success") {
   showMessage("Your password has been reset. You can now log in with your new password.");
 }
 
+if (googleSignInButton) {
+  googleSignInButton.addEventListener("click", async () => {
+    googleSignInButton.disabled = true;
+    showMessage("Redirecting to Google...");
+    try {
+      const callbackURL = new URL("login.html?oauth=google", window.location.href).href;
+      const { error } = await db.auth.signInWithGoogle({ callbackURL });
+      if (error) throw error;
+    } catch (error) {
+      console.error("Google sign-in failed:", error);
+      showMessage("We could not start Google sign-in. Please try again.", true);
+      googleSignInButton.disabled = false;
+    }
+  });
+}
+
+if (googleProfileForm) {
+  googleProfileForm.addEventListener("submit", async event => {
+    event.preventDefault();
+    const usernameInput = document.getElementById("googleUsername");
+    const username = usernameInput?.value.trim() || "";
+    const submitButton = googleProfileForm.querySelector("button[type='submit']");
+
+    if (!/^[A-Za-z0-9_]{3,30}$/.test(username)) {
+      showMessage("Use 3 to 30 letters, numbers or underscores for your username.", true);
+      usernameInput?.focus();
+      return;
+    }
+
+    submitButton.disabled = true;
+    try {
+      const { data: userData, error: userError } = await db.auth.getUser();
+      if (userError) throw userError;
+      if (!userData?.user) throw new Error("Your Google session has expired. Please sign in again.");
+
+      const usernameCheck = await db
+        .from("profiles")
+        .select("id")
+        .eq("username", username)
+        .maybeSingle();
+      if (usernameCheck.error) throw usernameCheck.error;
+      if (usernameCheck.data) {
+        showMessage("That username is already taken. Please choose another one.", true);
+        usernameInput.focus();
+        return;
+      }
+
+      await createProfile(username);
+      const user = await getVerifiedUser();
+      if (!user) throw new Error("Your profile was created, but we could not load it. Please try again.");
+      window.location.replace("index.html");
+    } catch (error) {
+      console.error("Google profile setup failed:", error);
+      showMessage(error.message || "We could not finish setting up your profile.", true);
+    } finally {
+      submitButton.disabled = false;
+    }
+  });
+}
+
 if (forgotPasswordButton) {
   forgotPasswordButton.addEventListener("click", async () => {
     const emailInput = document.getElementById("email");
@@ -67,7 +130,34 @@ if (forgotPasswordButton) {
 (async function () {
   try {
     const user = await getVerifiedUser();
-    if (user) window.location.replace("index.html");
+    if (user) {
+      window.location.replace("index.html");
+      return;
+    }
+
+    // A first-time Google user has a valid Neon session but no OBSCURMATH
+    // profile yet. Keep the session and collect their public username.
+    if (mode === "login" && googleProfileSetup) {
+      const { data: userData, error: userError } = await db.auth.getUser();
+      if (userError) throw userError;
+      if (!userData?.user) return;
+
+      const { data: profile, error: profileError } = await db
+        .from("profiles")
+        .select("username")
+        .eq("id", userData.user.id)
+        .maybeSingle();
+      if (profileError) throw profileError;
+      if (profile) {
+        window.location.replace("index.html");
+        return;
+      }
+
+      if (authForm) authForm.hidden = true;
+      if (googleSignInButton) googleSignInButton.hidden = true;
+      googleProfileSetup.hidden = false;
+      showMessage("Google sign-in successful. Choose a username to finish setting up your account.");
+    }
   } catch (error) {
     console.error("Session check failed:", error);
   }
