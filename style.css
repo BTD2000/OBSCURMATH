@@ -13,93 +13,99 @@
 :root,
 :root[data-theme="light"] {
   --bg: #f4f6fb;
-  --ink: #1f2937;
-  --muted: #6b7280;
+  --text: #1f2937;
+
   --accent: #4b5563;
-  --accent-strong: #1f2937;
-  --on-accent: #ffffff;
+
+  --on-accent-text: #ffffff;
   --panel: #ffffff;
   --border: #e3e7ef;
-  --hover-bg: #f0f1f3;
-  --focus: #9ca3af;
+  --hover: #f0f1f3;
+
   color-scheme: light;
 }
 
 /* Dark */
 :root[data-theme="dark"] {
   --bg: #0f1623;
-  --ink: #e5e9f0;
-  --muted: #9aa5b8;
+  --text: #e5e9f0;
+
   --accent: #d1d5db;
-  --accent-strong: #f3f4f6;
-  --on-accent: #111827;
+
+  --on-accent-text: #111827;
   --panel: #172033;
   --border: #374151;
-  --hover-bg: #242a33;
-  --focus: #6b7280;
+  --hover: #242a33;
+
   color-scheme: dark;
 }
 
 /* Lavender */
 :root[data-theme="lavender"] {
   --bg: #f6f0ff;
-  --ink: #35264f;
-  --muted: #796b91;
+  --text: #35264f;
+
   --accent: #8b5cf6;
-  --accent-strong: #7040d8;
-  --on-accent: #ffffff;
+
+  --on-accent-text: #ffffff;
   --panel: #ffffff;
   --border: #e4d7fc;
-  --hover-bg: #eee5ff;
-  --focus: #c4a7ff;
+  --hover: #eee5ff;
+
   color-scheme: light;
 }
 
 /* Sunset */
 :root[data-theme="sunset"] {
   --bg: #fff7ed;
-  --ink: #431c0b;
-  --muted: #9a6b50;
+  --text: #431c0b;
+
   --accent: #ea580c;
-  --accent-strong: #c2410c;
-  --on-accent: #ffffff;
+
+  --on-accent-text: #ffffff;
   --panel: #ffffff;
   --border: #fed7aa;
-  --hover-bg: #ffedd5;
-  --focus: #fdba74;
+  --hover: #ffedd5;
+
   color-scheme: light;
 }
 
 /* Forest */
 :root[data-theme="forest"] {
   --bg: #ecfdf5;
-  --ink: #153c2b;
-  --muted: #5b806d;
+  --text: #153c2b;
+
   --accent: #15803d;
-  --accent-strong: #166534;
-  --on-accent: #ffffff;
+
+  --on-accent-text: #ffffff;
   --panel: #ffffff;
   --border: #bbf7d0;
-  --hover-bg: #dcfce7;
-  --focus: #86efac;
+  --hover: #dcfce7;
+
   color-scheme: light;
 }
 
 /* Rose */
 :root[data-theme="rose"] {
   --bg: #fff1f5;
-  --ink: #50152c;
-  --muted: #956477;
+  --text: #50152c;
+
   --accent: #db2777;
-  --accent-strong: #be185d;
-  --on-accent: #ffffff;
+
+  --on-accent-text: #ffffff;
   --panel: #ffffff;
   --border: #fbcfe8;
-  --hover-bg: #fce7f3;
-  --focus: #f9a8d4;
+  --hover: #fce7f3;
+
   color-scheme: light;
 }
 
+
+:root[data-theme] {
+  --muted: color-mix(in srgb, var(--text) 65%, transparent);
+  --accent-strong: color-mix(in srgb, var(--accent) 82%, var(--text));
+  --focus: color-mix(in srgb, var(--accent) 35%, transparent);
+}
 
 /* =====================================================
    2. Base
@@ -116,7 +122,7 @@ body {
   margin: 0;
   font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
   background: var(--bg);
-  color: var(--ink);
+  color: var(--text);
   line-height: 1.6;
   transition: background-color 0.2s, color 0.2s;
 }
@@ -194,18 +200,18 @@ main h2 {
   display: block;
   padding: 10px 14px;
   border-radius: 8px;
-  color: var(--ink);
+  color: var(--text);
   text-decoration: none;
 }
 
 .sidebar ul a:hover {
-  background: var(--hover-bg);
+  background: var(--hover);
   color: var(--accent);
 }
 
 .sidebar ul a.active {
   background: var(--accent);
-  color: var(--on-accent);
+  color: var(--on-accent-text);
 }
 
 .sidebar-actions {
@@ -239,12 +245,12 @@ main h2 {
 }
 
 .btn:hover {
-  background: var(--hover-bg);
+  background: var(--hover);
 }
 
 .btn-primary {
   background: var(--accent);
-  color: var(--on-accent);
+  color: var(--on-accent-text);
 }
 
 .btn-primary:hover {
@@ -336,7 +342,7 @@ main h2 {
   font-size: 13px;
   font-weight: 600;
   color: var(--accent);
-  background: var(--hover-bg);
+  background: var(--hover);
   border-radius: 999px;
 }
 
@@ -354,7 +360,7 @@ main h2 {
 
 .note {
   padding: 12px 16px;
-  background: var(--hover-bg);
+  background: var(--hover);
   border-left: 4px solid var(--accent);
   border-radius: 0 8px 8px 0;
 }
@@ -392,11 +398,11 @@ main h2 {
   text-transform: uppercase;
   letter-spacing: 0.06em;
   color: var(--muted);
-  background: var(--hover-bg);
+  background: var(--hover);
 }
 
 .data-table tbody tr:hover {
-  background: var(--hover-bg);
+  background: var(--hover);
 }
 
 .data-table tbody tr:last-child td {
@@ -405,7 +411,7 @@ main h2 {
 
 .data-table a {
   font-weight: 600;
-  color: var(--ink);
+  color: var(--text);
   text-decoration: none;
 }
 
@@ -469,7 +475,7 @@ input[type="number"] {
   padding: 10px 14px;
   font-family: inherit;
   font-size: 16px;
-  color: var(--ink);
+  color: var(--text);
   background: var(--panel);
   border: 2px solid var(--border);
   border-radius: 8px;
@@ -483,7 +489,7 @@ textarea {
   padding: 10px 14px;
   font-family: inherit;
   font-size: 16px;
-  color: var(--ink);
+  color: var(--text);
   background: var(--panel);
   border: 2px solid var(--border);
   border-radius: 8px;
@@ -611,7 +617,7 @@ textarea:focus {
   font-family: inherit;
   font-size: 15px;
   font-weight: 400;
-  color: var(--ink);
+  color: var(--text);
   background: var(--panel);
   border: 2px solid var(--border);
   border-radius: 8px;
@@ -671,7 +677,7 @@ textarea:focus {
 }
 
 .chip.selected {
-  color: var(--on-accent);
+  color: var(--on-accent-text);
   background: var(--accent);
   border-color: var(--accent);
 }
@@ -743,7 +749,7 @@ textarea:focus {
   margin: 0 0 14px;
   padding: 12px 16px;
   white-space: pre-wrap;
-  background: var(--hover-bg);
+  background: var(--hover);
   border-radius: 8px;
 }
 
@@ -1045,7 +1051,7 @@ textarea:focus {
 /* Shared native controls */
 button {
   background: var(--accent);
-  color: var(--on-accent);
+  color: var(--on-accent-text);
   border: 1px solid var(--accent);
   border-radius: 8px;
   padding: 9px 16px;
@@ -1072,7 +1078,7 @@ button:disabled {
 /* Select menus */
 select {
   background: var(--panel);
-  color: var(--ink);
+  color: var(--text);
   border: 1px solid var(--border);
   border-radius: 8px;
   padding: 9px 12px;
@@ -1082,7 +1088,7 @@ select {
 }
 
 select:hover {
-  background: var(--hover-bg);
+  background: var(--hover);
 }
 
 select:focus {
@@ -1098,7 +1104,7 @@ select:disabled {
 
 /* User role badges */
 .role-member {
-  background: var(--hover-bg);
+  background: var(--hover);
   color: var(--muted);
 }
 
@@ -1109,7 +1115,7 @@ select:disabled {
 
 .role-admin {
   background: var(--accent);
-  color: var(--on-accent);
+  color: var(--on-accent-text);
 }
 
 
@@ -1127,7 +1133,7 @@ select:disabled {
 .admin-card {
   display: block;
   padding: 28px;
-  color: var(--ink);
+  color: var(--text);
   background: var(--panel);
   border: 1px solid var(--border);
   border-radius: 16px;
@@ -1141,7 +1147,7 @@ select:disabled {
 
 .admin-card:hover {
   transform: translateY(-4px);
-  background: var(--hover-bg);
+  background: var(--hover);
   border-color: var(--accent);
   box-shadow: 0 8px 24px color-mix(in srgb, var(--accent) 15%, transparent);
 }
@@ -1187,7 +1193,7 @@ select:disabled {
 .theme-card h2 {
   font-size: 18px;
   margin: 15px 0;
-  color: var(--ink);
+  color: var(--text);
 }
 
 /* Default theme previews — mirror the live neutral palettes. */
@@ -1331,30 +1337,30 @@ select:disabled {
 /* Dracula */
 :root[data-theme="dracula"] {
   --bg: #282a36;
-  --ink: #f8f8f2;
-  --muted: #b8b8c5;
+  --text: #f8f8f2;
+
   --accent: #bd93f9;
-  --accent-strong: #d6b5ff;
-  --on-accent: #282a36;
+
+  --on-accent-text: #282a36;
   --panel: #343746;
   --border: #44475a;
-  --hover-bg: #44475a;
-  --focus: #bd93f9;
+  --hover: #44475a;
+
   color-scheme: dark;
 }
 
 /* Nord */
 :root[data-theme="nord"] {
   --bg: #2e3440;
-  --ink: #eceff4;
-  --muted: #aab4c4;
+  --text: #eceff4;
+
   --accent: #88c0d0;
-  --accent-strong: #8fbcbb;
-  --on-accent: #2e3440;
+
+  --on-accent-text: #2e3440;
   --panel: #3b4252;
   --border: #4c566a;
-  --hover-bg: #434c5e;
-  --focus: #81a1c1;
+  --hover: #434c5e;
+
   color-scheme: dark;
 }
 
@@ -1362,15 +1368,15 @@ select:disabled {
 /* Hacker */
 :root[data-theme="hacker"] {
   --bg: #050b05;
-  --ink: #d1ffd1;
-  --muted: #72a872;
+  --text: #d1ffd1;
+
   --accent: #39ff14;
-  --accent-strong: #80ff60;
-  --on-accent: #050b05;
+
+  --on-accent-text: #050b05;
   --panel: #0b160b;
   --border: #1c421c;
-  --hover-bg: #102510;
-  --focus: #39ff14;
+  --hover: #102510;
+
   color-scheme: dark;
 }
 
@@ -1378,30 +1384,30 @@ select:disabled {
 /* OLED Black */
 :root[data-theme="oled"] {
   --bg: #000000;
-  --ink: #ffffff;
-  --muted: #a3a3a3;
+  --text: #ffffff;
+
   --accent: #22d3ee;
-  --accent-strong: #67e8f9;
-  --on-accent: #000000;
+
+  --on-accent-text: #000000;
   --panel: #111111;
   --border: #333333;
-  --hover-bg: #1c1c1c;
-  --focus: #0891b2;
+  --hover: #1c1c1c;
+
   color-scheme: dark;
 }
 
 /* Deep Ocean */
 :root[data-theme="ocean"] {
   --bg: #082f49;
-  --ink: #e0f2fe;
-  --muted: #7dd3fc;
+  --text: #e0f2fe;
+
   --accent: #38bdf8;
-  --accent-strong: #7dd3fc;
-  --on-accent: #082f49;
+
+  --on-accent-text: #082f49;
   --panel: #0c4a6e;
   --border: #155e75;
-  --hover-bg: #164e63;
-  --focus: #0ea5e9;
+  --hover: #164e63;
+
   color-scheme: dark;
 }
 
@@ -1434,120 +1440,120 @@ select:disabled {
 /* Rose Pine */
 :root[data-theme="rosepine"] {
   --bg: #191724;
-  --ink: #e0def4;
-  --muted: #908caa;
+  --text: #e0def4;
+
   --accent: #ebbcba;
-  --accent-strong: #f6c177;
-  --on-accent: #191724;
+
+  --on-accent-text: #191724;
   --panel: #26233a;
   --border: #403d52;
-  --hover-bg: #312e45;
-  --focus: #c4a7e7;
+  --hover: #312e45;
+
   color-scheme: dark;
 }
 
 /* Monokai */
 :root[data-theme="monokai"] {
   --bg: #272822;
-  --ink: #f8f8f2;
-  --muted: #a6a69c;
+  --text: #f8f8f2;
+
   --accent: #a6e22e;
-  --accent-strong: #c5f76b;
-  --on-accent: #272822;
+
+  --on-accent-text: #272822;
   --panel: #33342c;
   --border: #494a40;
-  --hover-bg: #3e3d32;
-  --focus: #a6e22e;
+  --hover: #3e3d32;
+
   color-scheme: dark;
 }
 
 /* Gruvbox */
 :root[data-theme="gruvbox"] {
   --bg: #282828;
-  --ink: #ebdbb2;
-  --muted: #bdae93;
+  --text: #ebdbb2;
+
   --accent: #fabd2f;
-  --accent-strong: #fe8019;
-  --on-accent: #282828;
+
+  --on-accent-text: #282828;
   --panel: #3c3836;
   --border: #504945;
-  --hover-bg: #504945;
-  --focus: #d79921;
+  --hover: #504945;
+
   color-scheme: dark;
 }
 
 /* Cyberpunk */
 :root[data-theme="cyberpunk"] {
   --bg: #101820;
-  --ink: #f0f0f0;
-  --muted: #a0b0bd;
+  --text: #f0f0f0;
+
   --accent: #00e5ff;
-  --accent-strong: #ff00e5;
-  --on-accent: #101820;
+
+  --on-accent-text: #101820;
   --panel: #172632;
   --border: #28505e;
-  --hover-bg: #203947;
-  --focus: #00e5ff;
+  --hover: #203947;
+
   color-scheme: dark;
 }
 
 /* Royal Blue */
 :root[data-theme="royal"] {
   --bg: #172554;
-  --ink: #dbeafe;
-  --muted: #93c5fd;
+  --text: #dbeafe;
+
   --accent: #60a5fa;
-  --accent-strong: #93c5fd;
-  --on-accent: #172554;
+
+  --on-accent-text: #172554;
   --panel: #1e3a8a;
   --border: #1d4ed8;
-  --hover-bg: #1e40af;
-  --focus: #60a5fa;
+  --hover: #1e40af;
+
   color-scheme: dark;
 }
 
 /* Coffee */
 :root[data-theme="coffee"] {
   --bg: #1c1917;
-  --ink: #e7d8c9;
-  --muted: #b6a18e;
+  --text: #e7d8c9;
+
   --accent: #d97706;
-  --accent-strong: #f59e0b;
-  --on-accent: #1c1917;
+
+  --on-accent-text: #1c1917;
   --panel: #292524;
   --border: #57534e;
-  --hover-bg: #44403c;
-  --focus: #d97706;
+  --hover: #44403c;
+
   color-scheme: dark;
 }
 
 /* Arctic */
 :root[data-theme="arctic"] {
   --bg: #f0f9ff;
-  --ink: #0c4a6e;
-  --muted: #64748b;
+  --text: #0c4a6e;
+
   --accent: #0284c7;
-  --accent-strong: #0369a1;
-  --on-accent: #ffffff;
+
+  --on-accent-text: #ffffff;
   --panel: #ffffff;
   --border: #bae6fd;
-  --hover-bg: #e0f2fe;
-  --focus: #7dd3fc;
+  --hover: #e0f2fe;
+
   color-scheme: light;
 }
 
 /* Paper */
 :root[data-theme="paper"] {
   --bg: #faf5ef;
-  --ink: #43302b;
-  --muted: #8c7468;
+  --text: #43302b;
+
   --accent: #b45309;
-  --accent-strong: #92400e;
-  --on-accent: #ffffff;
+
+  --on-accent-text: #ffffff;
   --panel: #fffdf9;
   --border: #e7d9ca;
-  --hover-bg: #f3e8dc;
-  --focus: #d6a77a;
+  --hover: #f3e8dc;
+
   color-scheme: light;
 }
 
@@ -1579,45 +1585,45 @@ select:disabled {
 /* Emerald */
 :root[data-theme="emerald"] {
   --bg: #062e26;
-  --ink: #d1fae5;
-  --muted: #86b8a5;
+  --text: #d1fae5;
+
   --accent: #10b981;
-  --accent-strong: #34d399;
-  --on-accent: #022c22;
+
+  --on-accent-text: #022c22;
   --panel: #0b4034;
   --border: #17634f;
-  --hover-bg: #115343;
-  --focus: #34d399;
+  --hover: #115343;
+
   color-scheme: dark;
 }
 
 /* Burgundy */
 :root[data-theme="burgundy"] {
   --bg: #2b1019;
-  --ink: #ffe4e6;
-  --muted: #c49aa4;
+  --text: #ffe4e6;
+
   --accent: #f87171;
-  --accent-strong: #fca5a5;
-  --on-accent: #2b1019;
+
+  --on-accent-text: #2b1019;
   --panel: #401b28;
   --border: #693044;
-  --hover-bg: #522334;
-  --focus: #fb7185;
+  --hover: #522334;
+
   color-scheme: dark;
 }
 
 /* Amber */
 :root[data-theme="amber"] {
   --bg: #292524;
-  --ink: #fef3c7;
-  --muted: #b8a78b;
+  --text: #fef3c7;
+
   --accent: #f59e0b;
-  --accent-strong: #fbbf24;
-  --on-accent: #292524;
+
+  --on-accent-text: #292524;
   --panel: #3b322d;
   --border: #575047;
-  --hover-bg: #4a3e32;
-  --focus: #fbbf24;
+  --hover: #4a3e32;
+
   color-scheme: dark;
 }
 
@@ -1870,7 +1876,7 @@ select:disabled {
   margin: 0;
 }
 .settings-form label {
-  color: var(--ink);
+  color: var(--text);
   font-size: .9rem;
   font-weight: 650;
   margin-top: 4px;
@@ -1883,7 +1889,7 @@ select:disabled {
   border: 1px solid var(--border);
   border-radius: 10px;
   background: var(--bg);
-  color: var(--ink);
+  color: var(--text);
   font: inherit;
   transition: border-color .18s, box-shadow .18s;
 }
