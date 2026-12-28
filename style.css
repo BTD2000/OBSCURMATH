@@ -1190,33 +1190,6 @@ select:disabled {
   color: var(--ink);
 }
 
-.theme-preview {
-  height: 130px;
-  border-radius: 10px;
-  padding: 15px;
-  display: flex;
-  flex-direction: column;
-  gap: 10px;
-  border: 1px solid var(--border);
-}
-
-.theme-preview div {
-  height: 18px;
-  border-radius: 5px;
-}
-
-.theme-preview div:first-child {
-  width: 65%;
-}
-
-.theme-preview div:nth-child(2) {
-  width: 90%;
-}
-
-.theme-preview div:nth-child(3) {
-  width: 45%;
-}
-
 /* Default theme previews — mirror the live neutral palettes. */
 
 .theme-preview {
