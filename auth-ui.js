@@ -81,27 +81,43 @@ function getVerifiedUser() {
   return loadVerifiedUser();
 }
 
-// Update the shared navigation for signed-in users.
+// Resolve the navigation only after the session/profile check finishes.
+// Until then CSS keeps the auth controls hidden to prevent a Login flash.
 (async function () {
-  if (typeof db === "undefined") return;
+  const root = document.documentElement;
+  try {
+    if (typeof db === "undefined") return;
 
-  const loginLink = document.getElementById("loginLink");
-  const signupLink = document.getElementById("signupLink");
-  const accountLink = document.getElementById("accountLink");
-  const logoutButton = document.getElementById("logoutButton");
+    const loginLink = document.getElementById("loginLink");
+    const signupLink = document.getElementById("signupLink");
+    const accountLink = document.getElementById("accountLink");
+    const logoutButton = document.getElementById("logoutButton");
+    if (!loginLink || !signupLink || !accountLink || !logoutButton) return;
 
-  if (!loginLink || !signupLink || !accountLink || !logoutButton) return;
+    const user = await getVerifiedUser();
+    if (user) {
+      loginLink.hidden = true;
+      signupLink.hidden = true;
+      accountLink.hidden = false;
+      logoutButton.hidden = false;
 
-  const user = await getVerifiedUser();
-  if (!user) return;
-
-  loginLink.hidden = true;
-  signupLink.hidden = true;
-  accountLink.hidden = false;
-  logoutButton.hidden = false;
-
-  logoutButton.addEventListener("click", async () => {
-    await db.auth.signOut();
-    window.location.href = "index.html";
-  });
+      logoutButton.addEventListener("click", async () => {
+        logoutButton.disabled = true;
+        try {
+          await db.auth.signOut();
+        } finally {
+          window.location.href = "index.html";
+        }
+      });
+    } else {
+      loginLink.hidden = false;
+      signupLink.hidden = false;
+      accountLink.hidden = true;
+      logoutButton.hidden = true;
+    }
+  } catch (error) {
+    console.error("Could not resolve MathWorld navigation auth state:", error);
+  } finally {
+    root.dataset.authReady = "true";
+  }
 })();
