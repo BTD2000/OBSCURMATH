@@ -77,7 +77,7 @@ export default {
     const username = typeof body?.username === "string" ? body.username : "";
     if (!/^[A-Za-z0-9_]{3,30}$/.test(username)) return json({ error: "invalid_username" }, 400, origin);
 
-    const rpcUrl = `${dataApiUrl.replace(/\\/$/, "")}/rpc/prepare_my_account_deletion`;
+    const rpcUrl = `${dataApiUrl.replace(/\/$/, "")}/rpc/prepare_my_account_deletion`;
     let transfer;
     try {
       const rpcResponse = await fetch(rpcUrl, {
