@@ -34,7 +34,7 @@
   }
 })();
 </script>
-  <link rel="stylesheet" href="style.css?v=1.3.0">
+  <link rel="stylesheet" href="style.css?v=1.3.2">
   <script type="application/x-neon-script" data-neon-src="layout.js"></script>
   <script type="application/x-neon-script" data-neon-src="auth-ui.js"></script>
   <script type="application/x-neon-script" data-neon-src="script.js"></script>
@@ -86,25 +86,13 @@
             </div>
           </div>
 
-          <form id="passwordForm" class="settings-form" method="post" novalidate>
-            <label for="currentPassword">Current password</label>
-            <input id="currentPassword" name="currentPassword" type="password"
-              autocomplete="current-password" required>
-
-            <label for="newPassword">New password</label>
-            <input id="newPassword" name="newPassword" type="password"
-              autocomplete="new-password" minlength="8" maxlength="128" required>
-            <p class="settings-hint">Use at least 8 characters.</p>
-
-            <label for="confirmNewPassword">Confirm new password</label>
-            <input id="confirmNewPassword" name="confirmNewPassword" type="password"
-              autocomplete="new-password" minlength="8" maxlength="128" required>
-
+          <div class="settings-form">
+            <p class="settings-hint">We’ll email you a secure link to choose a new password. You won’t need to enter your current password here.</p>
             <div class="settings-form-footer">
               <p id="passwordMessage" class="settings-message" role="status" aria-live="polite"></p>
-              <button class="btn btn-primary" type="submit">Update password</button>
+              <button id="sendPasswordResetButton" class="btn btn-primary" type="button">Send password reset email</button>
             </div>
-          </form>
+          </div>
         </section>
 
         <section class="card settings-panel settings-email-panel" aria-labelledby="emailHeading">
@@ -119,12 +107,42 @@
           <p id="currentEmail" class="settings-email-value"></p>
           <p class="settings-hint">Changing your email is not available in this test preview yet.</p>
         </section>
+        <section class="card settings-panel settings-danger-panel" aria-labelledby="deleteAccountHeading">
+          <div class="settings-panel-heading">
+            <div class="settings-icon settings-icon-danger" aria-hidden="true">!</div>
+            <div>
+              <p class="settings-kicker settings-danger-kicker">DANGER ZONE</p>
+              <h2 id="deleteAccountHeading">Delete Account</h2>
+              <p class="settings-description">Permanently delete your account. Your published solutions and problem suggestions are intended to be preserved under the Deleted User profile.</p>
+            </div>
+          </div>
+          <div class="settings-form-footer">
+            <p id="deleteAccountMessage" class="settings-message" role="status" aria-live="polite">Account deletion is not available yet while its secure server-side process is being prepared.</p>
+            <button id="openDeleteAccountDialog" class="btn btn-danger" type="button">Delete account</button>
+          </div>
+        </section>
       </div>
+
+      <dialog id="deleteAccountDialog" class="settings-delete-dialog" aria-labelledby="deleteDialogHeading">
+        <form id="deleteAccountForm" class="settings-form" novalidate>
+          <h2 id="deleteDialogHeading">Confirm account deletion</h2>
+          <p class="settings-description">This action cannot be undone. Enter your current password and username to confirm your identity.</p>
+          <label for="deletePasswordInput">Type your password</label>
+          <input id="deletePasswordInput" name="password" type="password" autocomplete="current-password" required>
+          <label for="deleteUsernameInput">Type your username</label>
+          <input id="deleteUsernameInput" name="username" type="text" autocomplete="username" required>
+          <p id="deleteDialogMessage" class="settings-message" role="status" aria-live="polite"></p>
+          <div class="settings-form-footer">
+            <button id="cancelDeleteAccount" class="btn" type="button">Cancel</button>
+            <button class="btn btn-danger" type="submit">Confirm delete</button>
+          </div>
+        </form>
+      </dialog>
 
       <p id="settingsStatus" role="status"></p>
     </main>
     <footer class="site-footer" id="siteFooter"></footer>
   </div>
-  <script type="module" src="neon-bootstrap.js?v=1.3.0"></script>
+  <script type="module" src="neon-bootstrap.js?v=1.3.2"></script>
 </body>
 </html>
