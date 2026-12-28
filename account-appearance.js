@@ -1,1 +1,66 @@
-const ids={bg:"customBg",panel:"customPanel",ink:"customInk",accent:"customAccent",border:"customBorder"};function applyCustom(v){const r=document.documentElement;for(const [k,val] of Object.entries({bg:v.bg,panel:v.panel,ink:v.ink,accent:v.accent,"accent-strong":v.accent,border:v.border,"hover-bg":v.border,muted:v.ink,focus:v.accent}))r.style.setProperty("--"+k,val);r.style.setProperty("--on-accent","#ffffff");r.dataset.theme="custom";localStorage.setItem("theme","custom");localStorage.setItem("mathworld_custom_theme",JSON.stringify(v));}try{const saved=JSON.parse(localStorage.getItem("mathworld_custom_theme")||"null");if(saved){for(const [k,id] of Object.entries(ids))if(saved[k])document.getElementById(id).value=saved[k];if(localStorage.getItem("theme")==="custom")applyCustom(saved);}}catch{}document.getElementById("customThemeForm").addEventListener("submit",e=>{e.preventDefault();const v={};for(const [k,id] of Object.entries(ids))v[k]=document.getElementById(id).value;applyCustom(v);document.getElementById("themeMessage").textContent="Custom theme applied.";});document.getElementById("resetCustomTheme").addEventListener("click",()=>{localStorage.removeItem("mathworld_custom_theme");localStorage.setItem("theme","light");document.documentElement.dataset.theme="light";document.documentElement.removeAttribute("style");document.getElementById("themeMessage").textContent="Custom theme reset.";});
+const ids = {
+  bg: "customBg",
+  panel: "customPanel",
+  text: "customText",
+  onAccentText: "customOnAccentText",
+  border: "customBorder",
+  accent: "customAccent",
+  hover: "customHover"
+};
+
+function readValues() {
+  return Object.fromEntries(
+    Object.entries(ids).map(([key, id]) => [key, document.getElementById(id).value])
+  );
+}
+
+function applyCustom(values) {
+  const root = document.documentElement;
+  const variables = {
+    bg: values.bg,
+    panel: values.panel,
+    text: values.text,
+    "on-accent-text": values.onAccentText,
+    border: values.border,
+    accent: values.accent,
+    hover: values.hover
+  };
+
+  for (const [name, value] of Object.entries(variables)) {
+    root.style.setProperty("--" + name, value);
+  }
+
+  root.dataset.theme = "custom";
+  localStorage.setItem("theme", "custom");
+  localStorage.setItem("mathworld_custom_theme", JSON.stringify(values));
+}
+
+try {
+  const saved = JSON.parse(localStorage.getItem("mathworld_custom_theme") || "null");
+  if (saved) {
+    for (const [key, id] of Object.entries(ids)) {
+      if (saved[key]) document.getElementById(id).value = saved[key];
+    }
+    if (localStorage.getItem("theme") === "custom") {
+      // Missing fields are filled by the form defaults for older saved themes.
+      applyCustom(readValues());
+    }
+  }
+} catch (error) {
+  console.warn("Could not load the saved custom theme:", error);
+}
+
+document.getElementById("customThemeForm").addEventListener("submit", event => {
+  event.preventDefault();
+  applyCustom(readValues());
+  document.getElementById("themeMessage").textContent = "Custom theme applied.";
+});
+
+document.getElementById("resetCustomTheme").addEventListener("click", () => {
+  localStorage.removeItem("mathworld_custom_theme");
+  localStorage.setItem("theme", "light");
+  document.documentElement.dataset.theme = "light";
+  document.documentElement.removeAttribute("style");
+  document.getElementById("customThemeForm").reset();
+  document.getElementById("themeMessage").textContent = "Custom theme reset.";
+});
