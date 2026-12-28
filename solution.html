@@ -11,16 +11,25 @@
 
     <!-- Theme -->
     <script>
-        (function () {
-            const saved = localStorage.getItem("theme");
-            const prefersDark = window.matchMedia("(prefers-color-scheme: dark)").matches;
-            document.documentElement.dataset.theme =
-                saved || (prefersDark ? "dark" : "light");
-        })();
-    </script>
+(function () {
+  try {
+    const savedTheme = localStorage.getItem("theme");
+    const theme = savedTheme || (window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light");
+    const root = document.documentElement;
+    root.dataset.theme = theme;
+    if (theme === "custom") {
+      const colors = JSON.parse(localStorage.getItem("mathworld_custom_theme") || "null");
+      if (colors) {
+        const palette = { bg: colors.bg, panel: colors.panel, text: colors.text || colors.ink, "on-accent-text": colors.onAccentText || "#ffffff", border: colors.border, accent: colors.accent, hover: colors.hover || "#f0f1f3" };
+        for (const [key, value] of Object.entries(palette)) if (value) root.style.setProperty("--" + key, value);
+      }
+    }
+  } catch (error) { console.error("Could not restore MathWorld theme before rendering:", error); }
+})();
+</script>
 
     <!-- Stylesheet -->
-    <link rel="stylesheet" href="style.css?v=1.1.1">
+    <link rel="stylesheet" href="style.css?v=1.2.0">
 
     <!-- Supabase -->
     <!-- KaTeX -->
@@ -93,6 +102,6 @@
 
     </div>
 
-    <script type="module" src="neon-bootstrap.js?v=1.1.1"></script>
+    <script type="module" src="neon-bootstrap.js?v=1.2.0"></script>
 </body>
 </html>
