@@ -1,4 +1,4 @@
-name: MathWorld Production QA
+name: OBSCURMATH Production QA
 
 on:
   push:
@@ -11,7 +11,7 @@ permissions:
   contents: read
 
 concurrency:
-  group: mathworld-production-qa
+  group: obscurmath-production-qa
   cancel-in-progress: true
 
 jobs:
@@ -139,7 +139,7 @@ jobs:
         shell: bash
         run: |
           set -euo pipefail
-          base="https://btd2000.github.io/MathWorld"
+          base="https://btd2000.github.io/OBSCURMATH"
           mapfile -d '' files < <(find . -type f -name '*.html' -not -path './.git/*' -print0)
 
           if [ "${#files[@]}" -eq 0 ]; then
@@ -158,7 +158,7 @@ jobs:
             echo "Checking $url"
             success=0
             for attempt in {1..12}; do
-              if curl --fail --silent --show-error --location --max-time 20 "$url" -o /tmp/mathworld-page.html; then
+              if curl --fail --silent --show-error --location --max-time 20 "$url" -o /tmp/obscurmath-page.html; then
                 success=1
                 break
               fi
@@ -170,7 +170,7 @@ jobs:
               echo "Page did not return a successful HTTP response: $url"
               exit 1
             fi
-            if ! grep -qi '<html' /tmp/mathworld-page.html; then
+            if ! grep -qi '<html' /tmp/obscurmath-page.html; then
               echo "Response did not look like an HTML document: $url"
               exit 1
             fi

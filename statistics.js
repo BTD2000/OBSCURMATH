@@ -1,6 +1,6 @@
 /* =====================================================
    FILE: statistics.js
-   PURPOSE: Load and display MathWorld site statistics.
+   PURPOSE: Load and display OBSCURMATH site statistics.
    ===================================================== */
 
 const statsStatus = document.getElementById("statsStatus");

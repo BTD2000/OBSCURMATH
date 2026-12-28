@@ -1,6 +1,6 @@
 /* =====================================================
    FILE: admin.js
-   PURPOSE: Manage the MathWorld administration dashboard.
+   PURPOSE: Manage the OBSCURMATH administration dashboard.
    ===================================================== */
 
 (async function initAdminPage() {

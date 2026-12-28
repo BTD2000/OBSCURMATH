@@ -248,7 +248,7 @@ async function loadSolution() {
     }
 
     // Set the browser tab title using the associated problem.
-    document.title = `Solution: ${data.problems.title} - MathWorld`;
+    document.title = `Solution: ${data.problems.title} - OBSCURMATH`;
 
     // Display problem
     renderProblem(data.problems);

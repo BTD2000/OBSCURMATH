@@ -5,10 +5,10 @@
     <!-- Basic Metadata -->
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <link rel="icon" href="mathworld-logo.svg?v=1.2.1" type="image/png">
+    <link rel="icon" href="obscurmath-logo.svg?v=1.2.1" type="image/png">
 
     <!-- Page Title -->
-    <title>About - MathWorld</title>
+    <title>About - OBSCURMATH</title>
 
     <!-- Theme -->
     <script>
@@ -20,7 +20,7 @@
     root.dataset.theme = theme;
 
     if (theme === "custom") {
-      const colors = JSON.parse(localStorage.getItem("mathworld_custom_theme") || "null");
+      const colors = JSON.parse(localStorage.getItem("obscurmath_custom_theme") || localStorage.getItem("mathworld_custom_theme") || "null");
       if (colors) {
         const palette = {
           bg: colors.bg,
@@ -37,7 +37,7 @@
       }
     }
   } catch (error) {
-    console.error("Could not restore MathWorld theme before rendering:", error);
+    console.error("Could not restore OBSCURMATH theme before rendering:", error);
   }
 })();
 </script>
@@ -73,18 +73,18 @@
 
         <!-- Main Content -->
         <main>
-          <h1>About MathWorld</h1>
+          <h1>About OBSCURMATH</h1>
           <p>
-            MathWorld is a platform dedicated to discovering, sharing, and exploring
+            OBSCURMATH is a platform dedicated to discovering, sharing, and exploring
             interesting mathematical problems. Whether you are a
-            beginner or an experienced problem solver, MathWorld aims to help you
+            beginner or an experienced problem solver, OBSCURMATH aims to help you
             find new mathematical challenges and opportunities.
           </p>
 
           <h2>Our Purpose</h2>
           <p>
             Many interesting mathematical problems are difficult to discover because they
-            are scattered across different websites and communities. MathWorld aims
+            are scattered across different websites and communities. OBSCURMATH aims
             to bring these resources together in one organized place, making them
             easier to find and explore.
           </p>
@@ -112,7 +112,7 @@
 
           <h2>Mathematical Typesetting</h2>
           <p>
-            MathWorld supports <strong>LaTeX</strong>, allowing users to write
+            OBSCURMATH supports <strong>LaTeX</strong>, allowing users to write
             mathematical expressions, equations, and formulas in a clear and
             professional format. This makes even complex mathematical notation
             easier to read and understand.
@@ -120,7 +120,7 @@
 
           <h2>BBCode Support</h2>
           <p>
-            MathWorld also supports <strong>BBCode</strong>, a simple markup system
+            OBSCURMATH also supports <strong>BBCode</strong>, a simple markup system
             that helps users format their solutions and posts. Users can organize
             their writing with features such as bold text, italics, lists, and
             other formatting options.
@@ -129,7 +129,7 @@
           <h2>Guides</h2>
           <p>
             Learn how to format your mathematical solutions and write
-            mathematical expressions on MathWorld.
+            mathematical expressions on OBSCURMATH.
           </p>
 
           <div class="guides-grid">
@@ -154,7 +154,7 @@
 
           <h2>External Resources and Libraries</h2>
           <p>
-            Additional resources and libraries used in MathWorld.
+            Additional resources and libraries used in OBSCURMATH.
           </p>
 
           <div class="guides-grid">
@@ -172,10 +172,10 @@
               <span>Explore Neon</span>
             </a>
 
-            <a href="https://github.com/BTD2000/MathWorld.git" target="_blank" class="card guide-card">
-              <h3>MathWorld GitHub Repository</h3>
+            <a href="https://github.com/BTD2000/OBSCURMATH.git" target="_blank" class="card guide-card">
+              <h3>OBSCURMATH GitHub Repository</h3>
               <p>
-                Explore the source code of MathWorld, contribute to the project,
+                Explore the source code of OBSCURMATH, contribute to the project,
                 and collaborate with other developers.
               </p>
               <span>Explore our GitHub Repository</span>
@@ -188,6 +188,6 @@
 
     </div>
 
-    <script type="module" src="neon-bootstrap.js?v=1.2.0"></script>
+    <script type="module" src="neon-bootstrap.js?v=1.3.0"></script>
 </body>
 </html>

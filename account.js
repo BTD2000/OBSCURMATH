@@ -21,7 +21,7 @@
       return;
     }
 
-    document.getElementById("profileUsername").textContent = user.username || "MathWorld Member";
+    document.getElementById("profileUsername").textContent = user.username || "OBSCURMATH Member";
     document.getElementById("profileEmail").textContent = user.email || "";
     document.getElementById("profileInitial").textContent = (user.username || "?").charAt(0).toUpperCase();
 

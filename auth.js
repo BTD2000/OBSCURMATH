@@ -11,7 +11,8 @@ const verificationSection = document.getElementById("verificationSection");
 const verificationCode = document.getElementById("verificationCode");
 const verifyEmailButton = document.getElementById("verifyEmailButton");
 
-const PENDING_SIGNUP_KEY = "mathworld_pending_signup";
+const PENDING_SIGNUP_KEY = "obscurmath_pending_signup";
+const LEGACY_PENDING_SIGNUP_KEY = "mathworld_pending_signup";
 
 function showMessage(text, isError = false) {
   message.textContent = text;
@@ -20,7 +21,7 @@ function showMessage(text, isError = false) {
 
 function getPendingSignup() {
   try {
-    return JSON.parse(localStorage.getItem(PENDING_SIGNUP_KEY) || "null");
+    return JSON.parse(localStorage.getItem(PENDING_SIGNUP_KEY) || localStorage.getItem(LEGACY_PENDING_SIGNUP_KEY) || "null");
   } catch {
     return null;
   }
@@ -168,6 +169,7 @@ async function handleSignup(email, password) {
     try {
       await createProfile(username);
       localStorage.removeItem(PENDING_SIGNUP_KEY);
+      localStorage.removeItem(LEGACY_PENDING_SIGNUP_KEY);
       window.location.replace("index.html");
     } catch (profileError) {
       showMessage(profileError.message || "Your account was created, but its profile could not be created.", true);
@@ -213,6 +215,7 @@ if (verifyEmailButton) {
 
       await createProfile(pending.username);
       localStorage.removeItem(PENDING_SIGNUP_KEY);
+      localStorage.removeItem(LEGACY_PENDING_SIGNUP_KEY);
       window.location.replace("index.html");
     } catch (error) {
       console.error("Email verification failed:", error);
@@ -271,4 +274,4 @@ authForm.addEventListener("submit", async event => {
 });
 
 // Signals that the page-specific auth handlers are attached.
-window.MathWorldAuthReady = true;
+window.OBSCURMATHAuthReady = true;

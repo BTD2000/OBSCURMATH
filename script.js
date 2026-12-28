@@ -8,7 +8,7 @@
 (function restoreCustomTheme() {
   if (localStorage.getItem("theme") !== "custom") return;
   try {
-    const colors = JSON.parse(localStorage.getItem("mathworld_custom_theme") || "null");
+    const colors = JSON.parse(localStorage.getItem("obscurmath_custom_theme") || localStorage.getItem("mathworld_custom_theme") || "null");
     if (!colors) return;
     const root = document.documentElement;
     const palette = {

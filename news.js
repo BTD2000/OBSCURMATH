@@ -1,6 +1,6 @@
 /* =====================================================
    FILE: news.js
-   PURPOSE: Load and display recent MathWorld news.
+   PURPOSE: Load and display recent OBSCURMATH news.
    ===================================================== */
 
 const newsStatus = document.getElementById("newsStatus");

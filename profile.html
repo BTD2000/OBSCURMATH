@@ -5,10 +5,10 @@
     <!-- Basic Metadata -->
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <link rel="icon" href="mathworld-logo.svg?v=1.2.1" type="image/png">
+    <link rel="icon" href="obscurmath-logo.svg?v=1.2.1" type="image/png">
 
     <!-- Page Title -->
-    <title>User Profile - MathWorld</title>
+    <title>User Profile - OBSCURMATH</title>
 
     <!-- Theme -->
     <script>
@@ -19,13 +19,13 @@
     const root = document.documentElement;
     root.dataset.theme = theme;
     if (theme === "custom") {
-      const colors = JSON.parse(localStorage.getItem("mathworld_custom_theme") || "null");
+      const colors = JSON.parse(localStorage.getItem("obscurmath_custom_theme") || localStorage.getItem("mathworld_custom_theme") || "null");
       if (colors) {
         const palette = { bg: colors.bg, panel: colors.panel, text: colors.text || colors.ink, "on-accent-text": colors.onAccentText || "#ffffff", border: colors.border, accent: colors.accent, hover: colors.hover || "#f0f1f3" };
         for (const [key, value] of Object.entries(palette)) if (value) root.style.setProperty("--" + key, value);
       }
     }
-  } catch (error) { console.error("Could not restore MathWorld theme before rendering:", error); }
+  } catch (error) { console.error("Could not restore OBSCURMATH theme before rendering:", error); }
 })();
 </script>
 
@@ -109,6 +109,6 @@
 
     </div>
 
-    <script type="module" src="neon-bootstrap.js?v=1.2.0"></script>
+    <script type="module" src="neon-bootstrap.js?v=1.3.0"></script>
 </body>
 </html>

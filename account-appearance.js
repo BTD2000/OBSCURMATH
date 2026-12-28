@@ -32,11 +32,11 @@ function applyCustom(values) {
 
   root.dataset.theme = "custom";
   localStorage.setItem("theme", "custom");
-  localStorage.setItem("mathworld_custom_theme", JSON.stringify(values));
+  localStorage.setItem("obscurmath_custom_theme", JSON.stringify(values));
 }
 
 try {
-  const saved = JSON.parse(localStorage.getItem("mathworld_custom_theme") || "null");
+  const saved = JSON.parse(localStorage.getItem("obscurmath_custom_theme") || localStorage.getItem("mathworld_custom_theme") || "null");
   if (saved) {
     // Migrate the old saved "ink" field to the new "text" field.
     if (!saved.text && saved.ink) {
@@ -61,6 +61,7 @@ document.getElementById("customThemeForm").addEventListener("submit", event => {
 });
 
 document.getElementById("resetCustomTheme").addEventListener("click", () => {
+  localStorage.removeItem("obscurmath_custom_theme");
   localStorage.removeItem("mathworld_custom_theme");
   localStorage.setItem("theme", "light");
   document.documentElement.dataset.theme = "light";

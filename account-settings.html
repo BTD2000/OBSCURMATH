@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Settings - MathWorld</title>
+  <title>Settings - OBSCURMATH</title>
   <script>
 (function () {
   try {
@@ -13,7 +13,7 @@
     root.dataset.theme = theme;
 
     if (theme === "custom") {
-      const colors = JSON.parse(localStorage.getItem("mathworld_custom_theme") || "null");
+      const colors = JSON.parse(localStorage.getItem("obscurmath_custom_theme") || localStorage.getItem("mathworld_custom_theme") || "null");
       if (colors) {
         const palette = {
           bg: colors.bg,
@@ -30,7 +30,7 @@
       }
     }
   } catch (error) {
-    console.error("Could not restore MathWorld theme before rendering:", error);
+    console.error("Could not restore OBSCURMATH theme before rendering:", error);
   }
 })();
 </script>
@@ -39,7 +39,7 @@
   <script type="application/x-neon-script" data-neon-src="auth-ui.js"></script>
   <script type="application/x-neon-script" data-neon-src="script.js"></script>
   <script type="application/x-neon-script" data-neon-src="account-settings.js"></script>
-  <link rel="icon" href="mathworld-logo.svg?v=1.2.1" type="image/png">
+  <link rel="icon" href="obscurmath-logo.svg?v=1.2.1" type="image/png">
 </head>
 <body>
   <div class="layout">
@@ -56,7 +56,7 @@
             <div>
               <p class="settings-kicker">PROFILE</p>
               <h2 id="usernameHeading">Username</h2>
-              <p class="settings-description">This is the public name other MathWorld members see.</p>
+              <p class="settings-description">This is the public name other OBSCURMATH members see.</p>
             </div>
           </div>
 
@@ -113,7 +113,7 @@
             <div>
               <p class="settings-kicker">ACCOUNT</p>
               <h2 id="emailHeading">Email address</h2>
-              <p class="settings-description">Your email is used to sign in to MathWorld.</p>
+              <p class="settings-description">Your email is used to sign in to OBSCURMATH.</p>
             </div>
           </div>
           <p id="currentEmail" class="settings-email-value"></p>
@@ -125,6 +125,6 @@
     </main>
     <footer class="site-footer" id="siteFooter"></footer>
   </div>
-  <script type="module" src="neon-bootstrap.js?v=1.2.0"></script>
+  <script type="module" src="neon-bootstrap.js?v=1.3.0"></script>
 </body>
 </html>

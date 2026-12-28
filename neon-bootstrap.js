@@ -1,11 +1,11 @@
 /*
- * MathWorld Neon production client.
+ * OBSCURMATH Neon production client.
  * This branch uses the Neon production branch.
  * Database queries retain the existing .from() / .rpc() API.
  */
 // Cache-busting version uses semantic versioning (MAJOR.MINOR.PATCH).
 // Major: +1 and reset the others; minor: +1 and reset patch; patch: +1.
-const ASSET_VERSION = "1.2.0";
+const ASSET_VERSION = "1.3.0";
 const SDK_URL = "https://esm.sh/@neon/neon-js@0.10.3?bundle";
 
 const NEON_AUTH_URL =
@@ -14,13 +14,13 @@ const NEON_DATA_API_URL =
   "https://ep-silent-thunder-biyiqf6t.apirest.c-5.ap-southeast-1.aws.neon.tech/neondb/rest/v1";
 
 function showStartupError(error) {
-  console.error("MathWorld Neon startup error:", error);
+  console.error("OBSCURMATH Neon startup error:", error);
   document.documentElement.dataset.authReady = "true";
   const notice = document.createElement("div");
   notice.className = "card";
   notice.setAttribute("role", "alert");
   notice.textContent =
-    "MathWorld could not connect to the Neon production backend. Check your internet connection and reload the page.";
+    "OBSCURMATH could not connect to the Neon production backend. Check your internet connection and reload the page.";
   (document.querySelector("main") || document.body).prepend(notice);
 }
 
@@ -53,7 +53,7 @@ try {
       try {
         const result = await neonAuth.signUp.email({
           email, password,
-          name: options.data?.username || options.data?.displayName || "MathWorld Member"
+          name: options.data?.username || options.data?.displayName || "OBSCURMATH Member"
         });
 
         // Do not swallow Better Auth sign-up errors (for example, an email
@@ -147,7 +147,7 @@ try {
       return typeof value === "function" ? value.bind(target) : value;
     }
   });
-  window.MathWorldBackend = Object.freeze({ provider: "Neon", environment: "production" });
+  window.OBSCURMATHBackend = Object.freeze({ provider: "Neon", environment: "production" });
 
   const placeholders = Array.from(
     document.querySelectorAll('script[type="application/x-neon-script"][data-neon-src]')

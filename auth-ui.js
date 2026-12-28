@@ -3,7 +3,8 @@
    PURPOSE: Verify Neon sessions and update shared navigation.
    ===================================================== */
 
-const AUTH_UI_PENDING_SIGNUP_KEY = "mathworld_pending_signup";
+const AUTH_UI_PENDING_SIGNUP_KEY = "obscurmath_pending_signup";
+const LEGACY_PENDING_SIGNUP_KEY = "mathworld_pending_signup";
 
 async function loadVerifiedUser() {
   if (typeof db === "undefined") return null;
@@ -24,12 +25,12 @@ async function loadVerifiedUser() {
     .eq("id", user.id)
     .maybeSingle();
 
-  // A new Neon account gets its MathWorld profile after email verification.
+  // A new Neon account gets its OBSCURMATH profile after email verification.
   // Keep the pending username only on this browser until profile creation succeeds.
   if (!profile && !profileError) {
     let pending = null;
     try {
-      pending = JSON.parse(localStorage.getItem(AUTH_UI_PENDING_SIGNUP_KEY) || "null");
+      pending = JSON.parse(localStorage.getItem(AUTH_UI_PENDING_SIGNUP_KEY) || localStorage.getItem(LEGACY_PENDING_SIGNUP_KEY) || "null");
     } catch {
       pending = null;
     }
@@ -49,6 +50,7 @@ async function loadVerifiedUser() {
       if (!createError) {
         if (pendingMatchesUser) {
           localStorage.removeItem(AUTH_UI_PENDING_SIGNUP_KEY);
+          localStorage.removeItem(LEGACY_PENDING_SIGNUP_KEY);
         }
         const result = await db
           .from("profiles")
@@ -58,13 +60,13 @@ async function loadVerifiedUser() {
         profile = result.data;
         profileError = result.error;
       } else {
-        console.error("Could not create MathWorld profile:", createError);
+        console.error("Could not create OBSCURMATH profile:", createError);
       }
     }
   }
 
   if (profileError || !profile) {
-    console.error("MathWorld profile is unavailable:", profileError);
+    console.error("OBSCURMATH profile is unavailable:", profileError);
     await db.auth.signOut();
     return null;
   }
@@ -116,7 +118,7 @@ function getVerifiedUser() {
       logoutButton.hidden = true;
     }
   } catch (error) {
-    console.error("Could not resolve MathWorld navigation auth state:", error);
+    console.error("Could not resolve OBSCURMATH navigation auth state:", error);
   } finally {
     root.dataset.authReady = "true";
   }
