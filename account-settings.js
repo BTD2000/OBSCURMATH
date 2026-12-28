@@ -97,29 +97,109 @@
 
   openDeleteDialog.addEventListener("click", () => {
     deleteForm.reset();
-    deleteMessage.textContent =
-      "The secure account-deletion service is not connected yet. No account will be deleted.";
+    deleteMessage.textContent = "Enter your current password and username to continue.";
     deleteUsernameInput.value = "";
     deleteDialog.showModal();
   });
 
   cancelDeleteDialog.addEventListener("click", () => deleteDialog.close());
 
-  deleteForm.addEventListener("submit", event => {
+  deleteForm.addEventListener("submit", async event => {
     event.preventDefault();
     const enteredUsername = deleteUsernameInput.value.trim();
-    const enteredPassword = document.getElementById("deletePasswordInput").value;
+    const passwordInput = document.getElementById("deletePasswordInput");
+    const enteredPassword = passwordInput.value;
+    const submitButton = deleteForm.querySelector("button[type='submit']");
 
     if (!enteredPassword) {
-      deleteMessage.textContent = "Enter your password.";
+      deleteMessage.textContent = "Enter your current password.";
       return;
     }
     if (!user.username || enteredUsername !== user.username) {
       deleteMessage.textContent = "The username does not match your account.";
       return;
     }
+    if (!user.email) {
+      deleteMessage.textContent = "Your account email address is unavailable.";
+      return;
+    }
 
-    deleteMessage.textContent =
-      "Your identity details were entered, but account deletion is not enabled yet. Your account and content have not been changed.";
+    submitButton.disabled = true;
+    submitButton.textContent = "Verifying…";
+    deleteMessage.textContent = "Confirming your password…";
+
+    try {
+      // Re-authenticate against Neon Auth. The password is sent only to the
+      // authentication provider and is never sent to the deletion Function.
+      const reauth = await db.auth.reauthenticateWithPassword({
+        email: user.email,
+        password: enteredPassword
+      });
+      if (reauth.error) {
+        const message = String(reauth.error.message || "").toLowerCase();
+        if (message.includes("credential") || message.includes("password") || message.includes("invalid")) {
+          throw new Error("password_invalid");
+        }
+        throw new Error("reauthentication_failed");
+      }
+
+      const tokenResult = await db.auth.getAccessToken();
+      if (tokenResult.error || !tokenResult.data?.token) {
+        throw new Error("session_token_unavailable");
+      }
+
+      submitButton.textContent = "Deleting account…";
+      deleteMessage.textContent = "Moving your solutions and suggestions, then deleting your account…";
+
+      const response = await fetch(
+        "https://br-steep-leaf-bihm5qnb-deleteaccount.compute.c-5.ap-southeast-1.aws.neon.tech/",
+        {
+          method: "POST",
+          headers: {
+            "Authorization": `Bearer ${tokenResult.data.token}`,
+            "Content-Type": "application/json"
+          },
+          body: JSON.stringify({ username: enteredUsername }),
+          cache: "no-store"
+        }
+      );
+
+      let result = {};
+      try { result = await response.json(); } catch { /* use generic error below */ }
+
+      if (!response.ok || result.deleted !== true) {
+        const messages = {
+          deletion_service_not_configured: "The deletion service still needs its server-side Neon API key configured. No account data was changed.",
+          username_mismatch: "The username does not match your account.",
+          password_confirmation_expired: "Password confirmation expired. Please try again.",
+          deleted_user_profile_missing: "The Deleted User system profile is missing. Please contact the site administrator.",
+          account_data_transfer_failed: "Your content could not be transferred. Your account has not been deleted.",
+          auth_user_delete_failed: "Your content was transferred, but the authentication account could not be deleted yet. Please retry or contact the administrator."
+        };
+        throw new Error(messages[result.error] || "Account deletion could not be completed. Your account may still be active; please retry.");
+      }
+
+      deleteMessage.textContent =
+        `Account deleted. ${result.solutionsMoved || 0} solution(s) and ${result.suggestionsMoved || 0} suggestion(s) were preserved.`;
+      deleteDialog.close();
+      try { await db.auth.signOut(); } catch { /* account may already be removed */ }
+      window.location.replace("login.html?accountDeleted=1");
+    } catch (error) {
+      console.error("Account deletion failed:", error.message);
+      if (error.message === "password_invalid") {
+        deleteMessage.textContent =
+          "The password is incorrect. If this account was created with Google, use the password reset email first to set a password.";
+      } else if (error.message === "reauthentication_failed") {
+        deleteMessage.textContent = "We could not confirm your password. Please try again.";
+      } else if (error.message === "session_token_unavailable") {
+        deleteMessage.textContent = "Your secure session could not be verified. Please reload the page and try again.";
+      } else {
+        deleteMessage.textContent = error.message || "Account deletion failed. Please try again.";
+      }
+    } finally {
+      passwordInput.value = "";
+      submitButton.disabled = false;
+      submitButton.textContent = "Confirm delete";
+    }
   });
 })();
