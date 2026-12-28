@@ -149,7 +149,7 @@
       }
 
       submitButton.textContent = "Deleting account…";
-      deleteMessage.textContent = "Moving your solutions and suggestions, then deleting your account…";
+      deleteMessage.textContent = "Removing private solutions, preserving public solutions and suggestions, then deleting your account…";
 
       const response = await fetch(
         "https://br-steep-leaf-bihm5qnb-deleteaccount.compute.c-5.ap-southeast-1.aws.neon.tech/",
@@ -180,7 +180,7 @@
       }
 
       deleteMessage.textContent =
-        `Account deleted. ${result.solutionsMoved || 0} solution(s) and ${result.suggestionsMoved || 0} suggestion(s) were preserved.`;
+        `Account deleted. ${result.solutionsMoved || 0} public solution(s) and ${result.suggestionsMoved || 0} suggestion(s) were preserved. Private solutions were deleted.`;
       deleteDialog.close();
       try { await db.auth.signOut(); } catch { /* account may already be removed */ }
       window.location.replace("login.html?accountDeleted=1");
