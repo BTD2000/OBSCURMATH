@@ -12,8 +12,11 @@
 
   const usernameInput = document.getElementById("usernameInput");
   const usernameMessage = document.getElementById("usernameMessage");
-  const passwordForm = document.getElementById("passwordForm");
   const passwordMessage = document.getElementById("passwordMessage");
+  const resetButton = document.getElementById("sendPasswordResetButton");
+  const deleteDialog = document.getElementById("deleteAccountDialog");
+  const deleteForm = document.getElementById("deleteAccountForm");
+  const deleteMessage = document.getElementById("deleteDialogMessage");
 
   usernameInput.value = user.username || "";
   document.getElementById("currentEmail").textContent =
@@ -29,7 +32,6 @@
       usernameMessage.textContent = "Use 3–30 letters, numbers, or underscores.";
       return;
     }
-
     if (name === user.username) {
       usernameMessage.textContent = "Your username is already up to date.";
       return;
@@ -37,13 +39,11 @@
 
     button.disabled = true;
     button.textContent = "Saving…";
-
     try {
       const { data, error } = await db.from("profiles")
         .update({ username: name })
         .eq("id", user.id)
         .select("username");
-
       if (error) {
         usernameMessage.textContent = error.code === "23505"
           ? "That username is already taken."
@@ -63,59 +63,63 @@
     }
   });
 
-  passwordForm.addEventListener("submit", async event => {
-    event.preventDefault();
+  resetButton.addEventListener("click", async () => {
     passwordMessage.textContent = "";
-
-    const currentPassword = document.getElementById("currentPassword").value;
-    const newPassword = document.getElementById("newPassword").value;
-    const confirmation = document.getElementById("confirmNewPassword").value;
-    const button = passwordForm.querySelector("button[type='submit']");
-
-    if (!currentPassword) {
-      passwordMessage.textContent = "Enter your current password.";
-      return;
-    }
-    if (newPassword.length < 8) {
-      passwordMessage.textContent = "Your new password must be at least 8 characters.";
-      return;
-    }
-    if (newPassword.length > 128) {
-      passwordMessage.textContent = "Your new password must be 128 characters or fewer.";
-      return;
-    }
-    if (newPassword !== confirmation) {
-      passwordMessage.textContent = "The new passwords do not match.";
-      return;
-    }
-    if (currentPassword === newPassword) {
-      passwordMessage.textContent = "Choose a password different from your current one.";
+    if (!user.email) {
+      passwordMessage.textContent = "Your account email address is unavailable.";
       return;
     }
 
-    button.disabled = true;
-    button.textContent = "Updating…";
-
+    resetButton.disabled = true;
+    resetButton.textContent = "Sending…";
     try {
-      const { error } = await db.auth.changePassword({
-        currentPassword,
-        newPassword,
-        revokeOtherSessions: true
+      const redirectTo = new URL("reset-password.html", window.location.href).href;
+      const { error } = await db.auth.requestPasswordReset({
+        email: user.email,
+        redirectTo
       });
-
-      if (error) {
-        passwordMessage.textContent = error.message || "Could not change your password.";
-      } else {
-        passwordForm.reset();
-        passwordMessage.textContent =
-          "Password changed successfully. Other active sessions have been signed out.";
-      }
+      if (error) throw error;
+      passwordMessage.textContent =
+        "If password reset is available for this account, a reset link has been sent. Check your inbox.";
     } catch (error) {
-      console.error("Password change failed:", error);
-      passwordMessage.textContent = error.message || "Could not change your password.";
+      console.error("Settings password reset request failed:", error);
+      passwordMessage.textContent =
+        "We could not send a reset email right now. Please try again later.";
     } finally {
-      button.disabled = false;
-      button.textContent = "Update password";
+      resetButton.disabled = false;
+      resetButton.textContent = "Send password reset email";
     }
+  });
+
+  const openDeleteDialog = document.getElementById("openDeleteAccountDialog");
+  const cancelDeleteDialog = document.getElementById("cancelDeleteAccount");
+  const deleteUsernameInput = document.getElementById("deleteUsernameInput");
+
+  openDeleteDialog.addEventListener("click", () => {
+    deleteForm.reset();
+    deleteMessage.textContent =
+      "The secure account-deletion service is not connected yet. No account will be deleted.";
+    deleteUsernameInput.value = "";
+    deleteDialog.showModal();
+  });
+
+  cancelDeleteDialog.addEventListener("click", () => deleteDialog.close());
+
+  deleteForm.addEventListener("submit", event => {
+    event.preventDefault();
+    const enteredUsername = deleteUsernameInput.value.trim();
+    const enteredPassword = document.getElementById("deletePasswordInput").value;
+
+    if (!enteredPassword) {
+      deleteMessage.textContent = "Enter your password.";
+      return;
+    }
+    if (!user.username || enteredUsername !== user.username) {
+      deleteMessage.textContent = "The username does not match your account.";
+      return;
+    }
+
+    deleteMessage.textContent =
+      "Your identity details were entered, but account deletion is not enabled yet. Your account and content have not been changed.";
   });
 })();
