@@ -717,6 +717,59 @@ textarea:focus {
   width: 100%;
 }
 
+/* Login page: accent-colored primary action and Google-branded alternative. */
+.auth-divider {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  margin: 20px 0;
+  color: var(--muted);
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: lowercase;
+}
+
+.auth-divider::before,
+.auth-divider::after {
+  content: "";
+  flex: 1;
+  height: 1px;
+  background: var(--border);
+}
+
+.auth-card .google-signin-btn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  width: 100%;
+  min-height: 46px;
+  padding: 10px 16px;
+  color: #4285F4;
+  background: var(--panel);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  font-weight: 650;
+}
+
+.auth-card .google-signin-btn:hover {
+  background: var(--hover);
+  border-color: color-mix(in srgb, #4285F4 45%, var(--border));
+}
+
+.google-logo {
+  display: block;
+  flex: 0 0 20px;
+  width: 20px;
+  height: 20px;
+}
+
+.auth-card .google-signin-btn:focus-visible {
+  outline: 3px solid color-mix(in srgb, #4285F4 30%, transparent);
+  outline-offset: 2px;
+}
+
 .auth-hint {
   display: block;
   margin-top: 4px;
