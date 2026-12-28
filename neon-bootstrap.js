@@ -5,7 +5,7 @@
  */
 // Cache-busting version uses semantic versioning (MAJOR.MINOR.PATCH).
 // Major: +1 and reset the others; minor: +1 and reset patch; patch: +1.
-const ASSET_VERSION = "1.3.2";
+const ASSET_VERSION = "1.3.3";
 const SDK_URL = "https://esm.sh/@neon/neon-js@0.10.3?bundle";
 
 const NEON_AUTH_URL =
@@ -88,6 +88,25 @@ try {
         };
       } catch (error) {
         return { data: { user: null, session: null }, error };
+      }
+    },
+    async reauthenticateWithPassword({ email, password }) {
+      try {
+        const result = await neonAuth.signIn.email({ email, password });
+        if (result.error) return { data: null, error: result.error };
+        const sessionResult = await neonAuth.getSession();
+        if (sessionResult.error) return { data: null, error: sessionResult.error };
+        return { data: { user: sessionResult.data?.user ?? result.data?.user ?? null }, error: null };
+      } catch (error) {
+        return { data: null, error };
+      }
+    },
+    async getAccessToken() {
+      try {
+        const result = await neonAuth.token();
+        return { data: { token: result.data?.token ?? null }, error: result.error ?? null };
+      } catch (error) {
+        return { data: { token: null }, error };
       }
     },
     async signInWithGoogle({ callbackURL }) {
