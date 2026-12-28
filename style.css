@@ -103,6 +103,11 @@
   --focus: color-mix(in srgb, var(--accent) 35%, transparent);
 }
 
+/* Keep authentication controls hidden until Neon session verification ends. */
+html:not([data-auth-ready="true"]) .sidebar-actions {
+  visibility: hidden;
+}
+
 /* =====================================================
    2. Base
    ===================================================== */
