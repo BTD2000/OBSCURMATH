@@ -11,10 +11,18 @@
     const colors = JSON.parse(localStorage.getItem("mathworld_custom_theme") || "null");
     if (!colors) return;
     const root = document.documentElement;
-    for (const [key, value] of Object.entries({ bg: colors.bg, panel: colors.panel, ink: colors.ink, accent: colors.accent, "accent-strong": colors.accent, border: colors.border, "hover-bg": colors.border, muted: colors.ink, focus: colors.accent })) {
+    const palette = {
+      bg: colors.bg,
+      panel: colors.panel,
+      text: colors.text || colors.ink,
+      "on-accent-text": colors.onAccentText || "#ffffff",
+      border: colors.border,
+      accent: colors.accent,
+      hover: colors.hover || "#f0f1f3"
+    };
+    for (const [key, value] of Object.entries(palette)) {
       if (value) root.style.setProperty("--" + key, value);
     }
-    root.style.setProperty("--on-accent", "#ffffff");
   } catch (error) { console.error("Could not restore custom theme:", error); }
 })();
 
