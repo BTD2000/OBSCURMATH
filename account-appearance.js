@@ -38,6 +38,10 @@ function applyCustom(values) {
 try {
   const saved = JSON.parse(localStorage.getItem("mathworld_custom_theme") || "null");
   if (saved) {
+    // Migrate the old saved "ink" field to the new "text" field.
+    if (!saved.text && saved.ink) {
+      document.getElementById(ids.text).value = saved.ink;
+    }
     for (const [key, id] of Object.entries(ids)) {
       if (saved[key]) document.getElementById(id).value = saved[key];
     }
