@@ -38,8 +38,11 @@ async function createProfile(username) {
   }
 }
 
-if (new URLSearchParams(window.location.search).get("reset") === "success") {
+const pageParams = new URLSearchParams(window.location.search);
+if (pageParams.get("reset") === "success") {
   showMessage("Your password has been reset. You can now log in with your new password.");
+} else if (pageParams.get("accountDeleted") === "1") {
+  showMessage("Your account was deleted successfully. Your authored solutions and suggestions were preserved under Deleted User.");
 }
 
 if (googleSignInButton) {
