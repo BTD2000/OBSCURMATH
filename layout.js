@@ -5,7 +5,7 @@
 
 // The sidebar and footer live here, so they are edited in one place.
 const NAV_HTML = `
-  <a href="index.html" style="text-decoration: none;"><div class="sidebar-brand"><img src="mathworld-logo.png?v=1.2.1" alt="" width="80" height="80" style="vertical-align: middle;"> MathWorld</div></a>
+  <a href="index.html" style="text-decoration: none;"><div class="sidebar-brand"><img src="mathworld-logo.svg?v=1.2.1" alt="" width="80" height="80" style="vertical-align: middle;"> MathWorld</div></a>
   <ul>
     <li><a href="${"index.html"}">Home</a></li>
     <li><a href="${"problems.html"}">Problems</a></li>
