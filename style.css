@@ -2015,3 +2015,43 @@ select:disabled {
   .settings-form-footer { align-items: stretch; flex-direction: column; }
   .settings-form-footer .btn { align-self: flex-start; }
 }
+
+
+/* Settings: password reset and account deletion */
+.settings-danger-panel {
+  grid-column: 1 / -1;
+  border-color: color-mix(in srgb, #dc2626 48%, var(--border));
+}
+.settings-icon-danger {
+  background: color-mix(in srgb, #dc2626 13%, var(--panel));
+  color: #ef4444;
+}
+.settings-danger-kicker { color: #ef4444; }
+.btn-danger {
+  border: 1px solid #dc2626;
+  background: #dc2626;
+  color: #fff;
+}
+.btn-danger:hover { background: #b91c1c; }
+.settings-delete-dialog {
+  width: min(480px, calc(100% - 32px));
+  max-width: 100%;
+  padding: 26px;
+  border: 1px solid var(--border);
+  border-radius: 18px;
+  background: var(--panel);
+  color: var(--text);
+}
+.settings-delete-dialog::backdrop {
+  background: rgb(0 0 0 / 65%);
+}
+.settings-delete-dialog h2 { margin: 0 0 8px; }
+.settings-delete-dialog .settings-form-footer {
+  justify-content: flex-end;
+}
+.settings-delete-dialog .settings-form-footer .btn:first-child {
+  margin-right: auto;
+}
+@media (max-width: 768px) {
+  .settings-danger-panel { grid-column: auto; }
+}
