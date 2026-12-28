@@ -37,7 +37,11 @@ async function loadVerifiedUser() {
 
     const pendingMatchesUser =
       pending?.email?.toLowerCase() === user.email?.toLowerCase();
-    const usernameToCreate = pendingMatchesUser ? pending.username : user.name;
+    // Google users choose their own public username on the login page.
+    // For email sign-ups, retain the existing cross-tab recovery behavior.
+    const usernameToCreate = pendingMatchesUser
+      ? pending.username
+      : (document.body.dataset.mode === "login" ? null : user.name);
 
     // The signup stores the chosen username as Neon Auth's display name too,
     // so profile creation can still finish if email verification happened
@@ -67,6 +71,9 @@ async function loadVerifiedUser() {
 
   if (profileError || !profile) {
     console.error("OBSCURMATH profile is unavailable:", profileError);
+    // Keep a newly authenticated Google user signed in on the login page
+    // so auth.js can ask them to choose their public username.
+    if (document.body.dataset.mode === "login" && !profileError) return null;
     await db.auth.signOut();
     return null;
   }
