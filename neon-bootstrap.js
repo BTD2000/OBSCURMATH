@@ -5,7 +5,7 @@
  */
 // Cache-busting version uses semantic versioning (MAJOR.MINOR.PATCH).
 // Major: +1 and reset the others; minor: +1 and reset patch; patch: +1.
-const ASSET_VERSION = "1.1.1";
+const ASSET_VERSION = "1.2.0";
 const SDK_URL = "https://esm.sh/@neon/neon-js@0.10.3?bundle";
 
 const NEON_AUTH_URL =
@@ -15,6 +15,7 @@ const NEON_DATA_API_URL =
 
 function showStartupError(error) {
   console.error("MathWorld Neon startup error:", error);
+  document.documentElement.dataset.authReady = "true";
   const notice = document.createElement("div");
   notice.className = "card";
   notice.setAttribute("role", "alert");
