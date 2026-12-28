@@ -4,7 +4,7 @@
    ===================================================== */
 
 const AUTH_UI_PENDING_SIGNUP_KEY = "obscurmath_pending_signup";
-const LEGACY_PENDING_SIGNUP_KEY = "mathworld_pending_signup";
+const AUTH_UI_LEGACY_PENDING_SIGNUP_KEY = "mathworld_pending_signup";
 
 async function loadVerifiedUser() {
   if (typeof db === "undefined") return null;
@@ -30,7 +30,7 @@ async function loadVerifiedUser() {
   if (!profile && !profileError) {
     let pending = null;
     try {
-      pending = JSON.parse(localStorage.getItem(AUTH_UI_PENDING_SIGNUP_KEY) || localStorage.getItem(LEGACY_PENDING_SIGNUP_KEY) || "null");
+      pending = JSON.parse(localStorage.getItem(AUTH_UI_PENDING_SIGNUP_KEY) || localStorage.getItem(AUTH_UI_LEGACY_PENDING_SIGNUP_KEY) || "null");
     } catch {
       pending = null;
     }
@@ -50,7 +50,7 @@ async function loadVerifiedUser() {
       if (!createError) {
         if (pendingMatchesUser) {
           localStorage.removeItem(AUTH_UI_PENDING_SIGNUP_KEY);
-          localStorage.removeItem(LEGACY_PENDING_SIGNUP_KEY);
+          localStorage.removeItem(AUTH_UI_LEGACY_PENDING_SIGNUP_KEY);
         }
         const result = await db
           .from("profiles")
