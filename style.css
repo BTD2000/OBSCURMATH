@@ -1217,22 +1217,107 @@ select:disabled {
   width: 45%;
 }
 
-/* Preview colors */
+/* Default theme previews — mirror the live neutral palettes. */
 
-.preview-light {
-  background: #f4f6fb;
+.theme-preview {
+  height: 156px;
+  padding: 10px;
+  overflow: hidden;
+  border-radius: 10px;
+  border: 1px solid var(--preview-border);
+  display: grid;
+  grid-template-columns: 42px minmax(0, 1fr);
+  gap: 8px;
 }
 
-.preview-light div {
-  background: #2a4d8f;
+.theme-preview .preview-sidebar {
+  grid-row: 1 / span 2;
+  border-radius: 6px;
+  background: var(--preview-panel);
+  border: 1px solid var(--preview-border);
+  padding: 7px 5px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.theme-preview .preview-sidebar span {
+  display: block;
+  height: 5px;
+  border-radius: 4px;
+  background: var(--preview-muted);
+}
+
+.theme-preview .preview-sidebar span:first-child {
+  height: 8px;
+  margin-bottom: 5px;
+  background: var(--preview-accent);
+}
+
+.theme-preview .preview-main {
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+}
+
+.theme-preview .preview-heading {
+  height: 9px;
+  width: 58%;
+  border-radius: 4px;
+  background: var(--preview-ink);
+}
+
+.theme-preview .preview-card {
+  flex: 1;
+  min-height: 0;
+  padding: 8px;
+  border-radius: 6px;
+  background: var(--preview-panel);
+  border: 1px solid var(--preview-border);
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.theme-preview .preview-line {
+  display: block;
+  height: 5px;
+  width: 82%;
+  border-radius: 4px;
+  background: var(--preview-muted);
+  opacity: .7;
+}
+
+.theme-preview .preview-line.short { width: 48%; }
+
+.theme-preview .preview-action {
+  display: block;
+  width: 42px;
+  height: 13px;
+  margin-top: auto;
+  border-radius: 4px;
+  background: var(--preview-accent);
+}
+
+.preview-light {
+  --preview-bg: #f4f6fb;
+  --preview-panel: #ffffff;
+  --preview-ink: #1f2937;
+  --preview-muted: #9ca3af;
+  --preview-border: #e3e7ef;
+  --preview-accent: #4b5563;
+  background: var(--preview-bg);
 }
 
 .preview-dark {
-  background: #0f1623;
-}
-
-.preview-dark div {
-  background: #7aa2f7;
+  --preview-bg: #0f1623;
+  --preview-panel: #172033;
+  --preview-ink: #e5e9f0;
+  --preview-muted: #9aa5b8;
+  --preview-border: #374151;
+  --preview-accent: #d1d5db;
+  background: var(--preview-bg);
 }
 
 .preview-lavender {
