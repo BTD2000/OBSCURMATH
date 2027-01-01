@@ -1,4 +1,4 @@
--- Restrict authenticated writes to fields used by the MathWorld frontend.
+-- Restrict authenticated writes to fields used by the OBSCURMATH frontend.
 -- System-managed identifiers, timestamps, and authorization fields remain protected.
 
 -- Profiles: users may edit only their username. Role changes must go through

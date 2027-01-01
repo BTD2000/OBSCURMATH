@@ -31,7 +31,7 @@ jobs:
         shell: bash
         run: |
           set -euo pipefail
-          mapfile -d '' files < <(find . -type f -name '*.js' -not -path './.git/*' -not -path './node_modules/*' -print0)
+          mapfile -d '' files < <(find . -type f \( -name '*.js' -o -name '*.mjs' \) -not -path './.git/*' -not -path './node_modules/*' -print0)
           if [ "${#files[@]}" -eq 0 ]; then
             echo "No JavaScript files found."
             exit 1
@@ -40,6 +40,9 @@ jobs:
             echo "Checking $file"
             node --check "$file"
           done
+
+      - name: Run offline regression tests
+        run: node --test tests/*.mjs
 
       - name: Check local HTML asset references
         shell: bash
@@ -63,9 +66,9 @@ jobs:
           const expectedVersion = versionMatch[1];
 
           for (const htmlFile of htmlFiles) {
-            const html = fs.readFileSync(htmlFile, 'utf8');
+            const html = fs.readFileSync(htmlFile, 'utf8').replaceAll('"/OBSCURMATH/', '"');
 
-            for (const asset of ['style.css', 'neon-bootstrap.js']) {
+            for (const asset of (htmlFile === '404.html' ? ['style.css'] : ['style.css', 'neon-bootstrap.js'])) {
               const escapedAsset = asset.replace(/[.]/g, '[.]');
               const pattern = new RegExp(escapedAsset + '[?]v=([^"' + String.fromCharCode(39) + '&\\s]+)', 'g');
               const matches = [...html.matchAll(pattern)];
@@ -126,6 +129,20 @@ jobs:
 
           console.log(`Checked local assets and cache version ${expectedVersion} in ${htmlFiles.length} HTML files.`);
           NODE
+
+  permissions:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Verify database permissions
+        env:
+          DATABASE_URL: ${{ secrets.QA_DATABASE_URL }}
+        run: |
+          if [ -z "$DATABASE_URL" ]; then
+            echo "::warning::Set QA_DATABASE_URL to enable permission checks"
+            exit 0
+          fi
+          psql "$DATABASE_URL" -X -v ON_ERROR_STOP=1 -f database/check-permissions.sql
 
   deployed-smoke-test:
     name: Test all deployed GitHub Pages

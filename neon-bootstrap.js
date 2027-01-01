@@ -5,13 +5,16 @@
  */
 // Cache-busting version uses semantic versioning (MAJOR.MINOR.PATCH).
 // Major: +1 and reset the others; minor: +1 and reset patch; patch: +1.
-const ASSET_VERSION = "1.3.4";
+const ASSET_VERSION = "1.4.0";
 const SDK_URL = "https://esm.sh/@neon/neon-js@0.10.3?bundle";
 
-const NEON_AUTH_URL =
-  "https://ep-silent-thunder-biyiqf6t.neonauth.c-5.ap-southeast-1.aws.neon.tech/neondb/auth";
-const NEON_DATA_API_URL =
-  "https://ep-silent-thunder-biyiqf6t.apirest.c-5.ap-southeast-1.aws.neon.tech/neondb/rest/v1";
+// Local development can provide a complete, separate backend before bootstrap.
+const backend = (["localhost", "127.0.0.1"].includes(location.hostname) ? window.OBSCURMATH_DEV_CONFIG : null) ?? {
+  environment: "production",
+  authUrl: "https://ep-silent-thunder-biyiqf6t.neonauth.c-5.ap-southeast-1.aws.neon.tech/neondb/auth",
+  dataApiUrl: "https://ep-silent-thunder-biyiqf6t.apirest.c-5.ap-southeast-1.aws.neon.tech/neondb/rest/v1",
+  deleteAccountUrl: "https://br-steep-leaf-bihm5qnb-deleteaccount.compute.c-5.ap-southeast-1.aws.neon.tech/"
+};
 
 function showStartupError(error) {
   console.error("OBSCURMATH Neon startup error:", error);
@@ -20,15 +23,18 @@ function showStartupError(error) {
   notice.className = "card";
   notice.setAttribute("role", "alert");
   notice.textContent =
-    "OBSCURMATH could not connect to the Neon production backend. Check your internet connection and reload the page.";
+    "OBSCURMATH could not connect to the Neon backend. Check your internet connection and reload the page.";
   (document.querySelector("main") || document.body).prepend(notice);
 }
 
 try {
+  if (!backend.authUrl || !backend.dataApiUrl || !backend.deleteAccountUrl || !backend.environment) {
+    throw new Error("Incomplete backend configuration");
+  }
   const { createClient } = await import(SDK_URL);
   const neonClient = createClient({
-    auth: { url: NEON_AUTH_URL, allowAnonymous: true },
-    dataApi: { url: NEON_DATA_API_URL }
+    auth: { url: backend.authUrl, allowAnonymous: true },
+    dataApi: { url: backend.dataApiUrl }
   });
   const neonAuth = neonClient.auth;
 
@@ -78,6 +84,7 @@ try {
     async signInWithPassword({ email, password }) {
       try {
         const result = await neonAuth.signIn.email({ email, password });
+        if (result.error) throw result.error;
         const sessionResult = await neonAuth.getSession();
         return {
           data: {
@@ -177,7 +184,7 @@ try {
       return typeof value === "function" ? value.bind(target) : value;
     }
   });
-  window.OBSCURMATHBackend = Object.freeze({ provider: "Neon", environment: "production" });
+  window.OBSCURMATHBackend = Object.freeze({ provider: "Neon", environment: backend.environment, deleteAccountUrl: backend.deleteAccountUrl });
 
   const placeholders = Array.from(
     document.querySelectorAll('script[type="application/x-neon-script"][data-neon-src]')

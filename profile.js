@@ -15,55 +15,6 @@ const publicSolutionCount = document.getElementById("publicSolutionCount");
 const solutionsStatus = document.getElementById("solutionsStatus");
 const solutionList = document.getElementById("solutionList");
 
-const MAX_SOLUTIONS = 100;
-
-// ---------- Load public solutions ----------
-async function loadPublicSolutions(userId, username) {
-  solutionsStatus.textContent = "Loading solutions...";
-
-  const { data, error, count } = await db
-    .from("solutions")
-    .select(
-      "id, problem_id, user_id, content, is_public, created_at, updated_at, problems(title)",
-      { count: "exact" }
-    )
-    .eq("user_id", userId)
-    .eq("is_public", true)
-    .order("created_at", { ascending: false })
-    .limit(MAX_SOLUTIONS);
-
-  if (error) {
-    console.error(error);
-    solutionsStatus.textContent = "Could not load solutions.";
-    return;
-  }
-
-  publicSolutionCount.textContent = count ?? 0;
-  solutionList.replaceChildren();
-
-  if (data.length === 0) {
-    solutionsStatus.textContent =
-      "This user has not shared any public solutions yet.";
-    return;
-  }
-
-  solutionsStatus.textContent = data.length === MAX_SOLUTIONS
-    ? `Showing the latest ${MAX_SOLUTIONS} public solutions.`
-    : `${data.length} public ${data.length === 1 ? "solution" : "solutions"}.`;
-
-  for (const row of data) {
-    solutionList.append(
-      makeSolutionCard(row, {
-        authorName: username,
-        username: username,
-        showVisibility: false
-      })
-    );
-  }
-
-  typesetMath(solutionList);
-}
-
 // ---------- Load profile ----------
 async function loadProfile() {
   const params = new URLSearchParams(window.location.search);
@@ -120,7 +71,7 @@ async function loadProfile() {
     });
 
   // Public solutions
-  await loadPublicSolutions(profile.id, profile.username);
+  await showPublicSolutions(profile);
 }
 
 // ---------- Start ----------

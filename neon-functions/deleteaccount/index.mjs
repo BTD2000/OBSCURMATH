@@ -104,14 +104,11 @@ export default {
     } catch { return json({ error: "account_data_transfer_failed" }, 502, origin); }
 
     const deleteUrl = `https://console.neon.tech/api/v2/projects/${PROJECT_ID}/branches/${encodeURIComponent(branchId)}/auth/users/${encodeURIComponent(userId)}`;
-    try {
-      const deletion = await fetch(deleteUrl, {
-        method: "DELETE",
-        headers: { "Authorization": `Bearer ${apiKey}`, "Accept": "application/json" },
-        cache: "no-store"
-      });
-      if (!deletion.ok && deletion.status !== 404) return json({ error: "auth_user_delete_failed", dataTransferred: true }, 502, origin);
-    } catch { return json({ error: "auth_user_delete_failed", dataTransferred: true }, 502, origin); }
+    if (transfer?.prepared !== true) {
+      return json({ error: "account_data_transfer_failed" }, 502, origin);
+    }
+    const removed = await removeAuthUser(deleteUrl, apiKey);
+    if (!removed) return json({ error: "auth_user_delete_failed", dataTransferred: true }, 502, origin);
 
     return json({
       deleted: true,
@@ -120,3 +117,22 @@ export default {
     }, 200, origin);
   }
 };
+// Retry only the idempotent Auth request. Never repeat content transfer here.
+export async function removeAuthUser(url, apiKey, request = fetch) {
+  for (let attempt = 0; attempt < 3; attempt++) {
+    if (attempt) await new Promise(resolve => setTimeout(resolve, 250 * attempt));
+    try {
+      const response = await request(url, {
+        method: "DELETE",
+        headers: { Authorization: "Bearer " + apiKey, Accept: "application/json" },
+        cache: "no-store",
+        signal: AbortSignal.timeout(4000)
+      });
+      if (response.ok || response.status === 404) return true;
+      if (response.status < 500 && ![408, 429].includes(response.status)) return false;
+    } catch {
+      // A timeout can occur after the remote service completed deletion.
+    }
+  }
+  return false;
+}

@@ -91,3 +91,55 @@ function makeSolutionCard(row, options = {}) {
 
   return card;
 }
+
+async function showPublicSolutions(profile = null) {
+  const status = document.getElementById("solutionsStatus");
+  const list = document.getElementById("solutionList");
+  const more = document.createElement("button");
+  more.type = "button";
+  more.textContent = "Load more";
+  list.after(more);
+  const size = 25;
+  let offset = 0;
+
+  async function load() {
+    if (more.disabled) return;
+    more.disabled = true;
+    status.textContent = "Loading solutions...";
+    try {
+      const fields = "id,problem_id,user_id,content,is_public,created_at,updated_at,problems(title)";
+      let query = db.from("solutions")
+        .select(profile ? fields : fields + ",profiles(username)", { count: "exact" })
+        .eq("is_public", true);
+      if (profile) query = query.eq("user_id", profile.id);
+      const { data, count, error } = await query
+        .order("created_at", { ascending: false })
+        .order("id", { ascending: false })
+        .range(offset, offset + size - 1);
+      if (error) throw error;
+      const cards = data.map(row => {
+        const username = profile?.username ?? row.profiles?.username;
+        return makeSolutionCard(row, {
+          username, authorName: username || "OBSCURMATH Member", showVisibility: false
+        });
+      });
+      list.append(...cards);
+      offset += data.length;
+      if (profile) document.getElementById("publicSolutionCount").textContent = count ?? offset;
+      status.textContent = offset
+        ? "Showing " + offset + (count == null ? "" : " of " + count) + " public solutions."
+        : "No public solutions have been shared yet.";
+      more.hidden = data.length < size || (count != null && offset >= count);
+      more.textContent = "Load more";
+      typesetMath(list);
+    } catch (error) {
+      console.error(error);
+      status.textContent = "Could not load solutions.";
+      more.textContent = "Retry";
+    } finally {
+      more.disabled = false;
+    }
+  }
+  more.addEventListener("click", load);
+  await load();
+}

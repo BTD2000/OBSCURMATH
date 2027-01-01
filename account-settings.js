@@ -152,7 +152,7 @@
       deleteMessage.textContent = "Removing private solutions, preserving public solutions and suggestions, then deleting your account…";
 
       const response = await fetch(
-        "https://br-steep-leaf-bihm5qnb-deleteaccount.compute.c-5.ap-southeast-1.aws.neon.tech/",
+        window.OBSCURMATHBackend.deleteAccountUrl,
         {
           method: "POST",
           headers: {
